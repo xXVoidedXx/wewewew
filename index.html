@@ -4,76 +4,175 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Atomy España</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
     <style>
-        body {
-            font-family: Arial, sans-serif;
+        /* Reset básico */
+        * {
             margin: 0;
             padding: 0;
-            line-height: 1.6;
-            background-color: #f9f9f9;
+            box-sizing: border-box;
         }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
         header {
             background-color: #0b3d91;
             color: white;
             padding: 20px 0;
-            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
         }
-        nav ul {
+
+        header nav ul {
             list-style: none;
-            padding: 0;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
         }
-        nav ul li {
-            display: inline-block;
-            margin: 0 15px;
-        }
-        nav ul li a {
+
+        header nav ul li a {
             color: white;
-            text-decoration: none;
-            font-weight: bold;
+            font-weight: 700;
+            transition: color 0.3s;
         }
-        section {
-            padding: 40px 20px;
+
+        header nav ul li a:hover {
+            color: #ffcc00;
         }
+
         .banner {
-            background-color: #e3e3e3;
+            background: url('https://images.unsplash.com/photo-1588776814546-144e33f74d02?auto=format&fit=crop&w=1470&q=80') center/cover no-repeat;
+            color: white;
             text-align: center;
-            padding: 60px 20px;
-            margin-bottom: 20px;
+            padding: 120px 20px;
         }
-        .products, .business, .contact {
-            max-width: 1000px;
+
+        .banner h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 5px rgba(0,0,0,0.5);
+        }
+
+        .banner p {
+            font-size: 20px;
+            max-width: 700px;
+            margin: auto;
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.5);
+        }
+
+        section {
+            padding: 60px 20px;
+        }
+
+        section h2 {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 36px;
+            color: #0b3d91;
+        }
+
+        .products-container, .testimonials-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
             margin: auto;
         }
-        .product-item, .testimonial {
+
+        .card {
             background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
             padding: 20px;
-            margin-bottom: 20px;
-            border-radius: 8px;
-            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
         }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+        }
+
+        .card img {
+            max-width: 100%;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .card h3 {
+            margin-bottom: 10px;
+            color: #0b3d91;
+        }
+
+        .card p {
+            font-size: 16px;
+            color: #555;
+        }
+
+        .business p, .contact p {
+            max-width: 800px;
+            margin: auto;
+            text-align: center;
+            font-size: 18px;
+            margin-bottom: 40px;
+        }
+
+        form {
+            max-width: 600px;
+            margin: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        form input, form textarea {
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-size: 16px;
+        }
+
+        form button {
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            background-color: #0b3d91;
+            color: white;
+            font-size: 18px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        form button:hover {
+            background-color: #06286a;
+        }
+
         footer {
             background-color: #0b3d91;
             color: white;
             text-align: center;
-            padding: 20px 0;
+            padding: 30px 20px;
             margin-top: 40px;
         }
-        form input, form textarea {
-            width: 100%;
-            padding: 10px;
-            margin: 10px 0;
-        }
-        form button {
-            background-color: #0b3d91;
-            color: white;
-            border: none;
-            padding: 10px 20px;
-            cursor: pointer;
-            font-size: 16px;
-            border-radius: 5px;
-        }
-        form button:hover {
-            background-color: #06286a;
+
+        @media(max-width:768px){
+            .banner h1 {
+                font-size: 36px;
+            }
+            .banner p {
+                font-size: 16px;
+            }
         }
     </style>
 </head>
@@ -81,12 +180,11 @@
 
     <!-- Header -->
     <header>
-        <h1>Atomy España</h1>
         <nav>
             <ul>
                 <li><a href="#inicio">Inicio</a></li>
                 <li><a href="#productos">Productos</a></li>
-                <li><a href="#negocio">Oportunidad de Negocio</a></li>
+                <li><a href="#negocio">Oportunidad</a></li>
                 <li><a href="#contacto">Contacto</a></li>
             </ul>
         </nav>
@@ -94,40 +192,52 @@
 
     <!-- Banner -->
     <section class="banner" id="inicio">
-        <h2>Calidad Absoluta a Precio Absoluto</h2>
-        <p>Bienvenido a Atomy España, productos de alta calidad para tu bienestar.</p>
+        <h1>Calidad Absoluta a Precio Absoluto</h1>
+        <p>Descubre productos de alta calidad de Atomy para tu bienestar y mejora tu vida con nuestra oportunidad de negocio.</p>
     </section>
 
     <!-- Productos -->
-    <section class="products" id="productos">
+    <section id="productos">
         <h2>Productos Destacados</h2>
-        <div class="product-item">
-            <h3>HemoHIM</h3>
-            <p>Suplemento nutricional para fortalecer el sistema inmunológico.</p>
-        </div>
-        <div class="product-item">
-            <h3>The Fame</h3>
-            <p>Línea de cuidado facial para una piel radiante y saludable.</p>
-        </div>
-        <div class="product-item">
-            <h3>Productos para el Hogar</h3>
-            <p>Artículos de alta calidad para tu vida diaria.</p>
+        <div class="products-container">
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1600185367228-81f84385ff63?auto=format&fit=crop&w=500&q=80" alt="HemoHIM">
+                <h3>HemoHIM</h3>
+                <p>Suplemento nutricional para fortalecer el sistema inmunológico y mejorar la vitalidad.</p>
+            </div>
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1601041276535-2fc35b39458a?auto=format&fit=crop&w=500&q=80" alt="The Fame">
+                <h3>The Fame</h3>
+                <p>Línea de cuidado facial para una piel radiante, hidratada y saludable.</p>
+            </div>
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1616628180911-4e1e4c7ef7f2?auto=format&fit=crop&w=500&q=80" alt="Productos para el hogar">
+                <h3>Productos para el Hogar</h3>
+                <p>Artículos de alta calidad para tu vida diaria, limpieza y comodidad.</p>
+            </div>
         </div>
     </section>
 
     <!-- Oportunidad de Negocio -->
     <section class="business" id="negocio">
         <h2>Oportunidad de Negocio</h2>
-        <p>Conviértete en distribuidor Atomy y empieza a generar ingresos vendiendo productos de alta calidad.</p>
-        <div class="testimonial">
-            <h3>Testimonio de Éxito</h3>
-            <p>"Desde que me uní a Atomy, he podido complementar mis ingresos y ayudar a otros a mejorar su calidad de vida."</p>
+        <p>Únete a Atomy como distribuidor y empieza a generar ingresos vendiendo productos de alta calidad y construyendo tu propia red de negocio.</p>
+        <div class="testimonials-container">
+            <div class="card testimonial">
+                <h3>María López</h3>
+                <p>"Desde que me uní a Atomy, he podido complementar mis ingresos y ayudar a otros a mejorar su calidad de vida."</p>
+            </div>
+            <div class="card testimonial">
+                <h3>Carlos García</h3>
+                <p>"Atomy me ha permitido desarrollar mi propio negocio con productos que realmente recomiendo."</p>
+            </div>
         </div>
     </section>
 
     <!-- Contacto -->
     <section class="contact" id="contacto">
         <h2>Contacto</h2>
+        <p>Si quieres más información sobre los productos o cómo convertirte en distribuidor, escríbenos y te responderemos pronto.</p>
         <form>
             <input type="text" name="nombre" placeholder="Nombre" required>
             <input type="email" name="email" placeholder="Correo electrónico" required>
