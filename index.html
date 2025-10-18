@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atomy España</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            background-color: #f9f9f9;
+        }
+        header {
+            background-color: #0b3d91;
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+        }
+        nav ul {
+            list-style: none;
+            padding: 0;
+        }
+        nav ul li {
+            display: inline-block;
+            margin: 0 15px;
+        }
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        section {
+            padding: 40px 20px;
+        }
+        .banner {
+            background-color: #e3e3e3;
+            text-align: center;
+            padding: 60px 20px;
+            margin-bottom: 20px;
+        }
+        .products, .business, .contact {
+            max-width: 1000px;
+            margin: auto;
+        }
+        .product-item, .testimonial {
+            background-color: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        footer {
+            background-color: #0b3d91;
+            color: white;
+            text-align: center;
+            padding: 20px 0;
+            margin-top: 40px;
+        }
+        form input, form textarea {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+        }
+        form button {
+            background-color: #0b3d91;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            cursor: pointer;
+            font-size: 16px;
+            border-radius: 5px;
+        }
+        form button:hover {
+            background-color: #06286a;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <h1>Atomy España</h1>
+        <nav>
+            <ul>
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#productos">Productos</a></li>
+                <li><a href="#negocio">Oportunidad de Negocio</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Banner -->
+    <section class="banner" id="inicio">
+        <h2>Calidad Absoluta a Precio Absoluto</h2>
+        <p>Bienvenido a Atomy España, productos de alta calidad para tu bienestar.</p>
+    </section>
+
+    <!-- Productos -->
+    <section class="products" id="productos">
+        <h2>Productos Destacados</h2>
+        <div class="product-item">
+            <h3>HemoHIM</h3>
+            <p>Suplemento nutricional para fortalecer el sistema inmunológico.</p>
+        </div>
+        <div class="product-item">
+            <h3>The Fame</h3>
+            <p>Línea de cuidado facial para una piel radiante y saludable.</p>
+        </div>
+        <div class="product-item">
+            <h3>Productos para el Hogar</h3>
+            <p>Artículos de alta calidad para tu vida diaria.</p>
+        </div>
+    </section>
+
+    <!-- Oportunidad de Negocio -->
+    <section class="business" id="negocio">
+        <h2>Oportunidad de Negocio</h2>
+        <p>Conviértete en distribuidor Atomy y empieza a generar ingresos vendiendo productos de alta calidad.</p>
+        <div class="testimonial">
+            <h3>Testimonio de Éxito</h3>
+            <p>"Desde que me uní a Atomy, he podido complementar mis ingresos y ayudar a otros a mejorar su calidad de vida."</p>
+        </div>
+    </section>
+
+    <!-- Contacto -->
+    <section class="contact" id="contacto">
+        <h2>Contacto</h2>
+        <form>
+            <input type="text" name="nombre" placeholder="Nombre" required>
+            <input type="email" name="email" placeholder="Correo electrónico" required>
+            <textarea name="mensaje" rows="5" placeholder="Mensaje" required></textarea>
+            <button type="submit">Enviar</button>
+        </form>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2025 Atomy España. Todos los derechos reservados.</p>
+    </footer>
+
+</body>
+</html>
